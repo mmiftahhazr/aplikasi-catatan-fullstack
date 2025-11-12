@@ -1,0 +1,691 @@
+/* --- Global Styling & Reset --- */
+:root {
+  --primary-color: #F59E0B;
+  /* Kuning/Orange (Tema Catatan) */
+  --secondary-color: #FCD34D;
+  --bg-color: #F9FAFB;
+  --bg-light: #FFFFFF;
+  --text-dark: #1F2937;
+  --text-medium: #4B5563;
+  --border-color: #E5E7EB;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+/* --- Layout Utama (App.jsx) --- */
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+
+  /* Sticky Header */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-email {
+  color: var(--text-medium);
+  font-size: 0.9rem;
+}
+
+.nav-link,
+.logout-button {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-medium);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link.signup,
+.logout-button {
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+}
+
+.nav-link.signup:hover,
+.logout-button:hover {
+  background-color: var(--secondary-color);
+}
+
+.logout-button {
+  border: none;
+  cursor: pointer;
+}
+
+.main-content {
+  padding-top: 30px;
+}
+
+/* --- Halaman Auth (Login/Signup) --- */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--bg-light);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+}
+
+.auth-form h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  /* Penting! */
+}
+
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.auth-button:hover {
+  background-color: var(--secondary-color);
+}
+
+.auth-button:disabled {
+  background-color: var(--border-color);
+}
+
+.auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--text-medium);
+}
+
+.auth-error {
+  color: #EF4444;
+  background-color: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* --- Homepage Layout --- */
+.homepage-container {
+  max-width: 900px;
+  /* Batasi lebar konten agar fokus */
+  margin: 0 auto;
+}
+
+/* --- Form Catatan (Create) --- */
+.note-form-container {
+  background-color: var(--bg-light);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+  margin-bottom: 40px;
+}
+
+.note-form-container h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+.note-form .form-group {
+  margin-bottom: 15px;
+}
+
+.note-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-medium);
+}
+
+.note-form input[type="text"],
+.note-form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  /* Penting! */
+  font-family: inherit;
+}
+
+.note-form textarea {
+  resize: vertical;
+  /* Izinkan resize tinggi */
+}
+
+.submit-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover {
+  background-color: var(--secondary-color);
+}
+
+.submit-button:disabled {
+  background-color: var(--border-color);
+}
+
+/* --- Daftar Catatan (Read) --- */
+.notes-list-container h2 {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.note-card-placeholder {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  word-wrap: break-word;
+  /* Pastikan teks panjang tidak merusak layout */
+}
+
+.note-card-placeholder h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.note-card-placeholder p {
+  margin: 0;
+  color: var(--text-medium);
+  white-space: pre-wrap;
+  /* Jaga format newline dari textarea */
+}
+
+/* --- Homepage Layout --- */
+.homepage-container {
+  max-width: 900px;
+  /* Batasi lebar konten agar fokus */
+  margin: 0 auto;
+}
+
+/* --- Form Catatan (Create) --- */
+.note-form-container {
+  background-color: var(--bg-light);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+  margin-bottom: 40px;
+}
+
+.note-form-container h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+.note-form .form-group {
+  margin-bottom: 15px;
+}
+
+.note-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-medium);
+}
+
+.note-form input[type="text"],
+.note-form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  /* Penting! */
+  font-family: inherit;
+}
+
+.note-form textarea {
+  resize: vertical;
+  /* Izinkan resize tinggi */
+}
+
+.submit-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover {
+  background-color: var(--secondary-color);
+}
+
+.submit-button:disabled {
+  background-color: var(--border-color);
+}
+
+/* --- Daftar Catatan (Read) --- */
+.notes-list-container h2 {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Ini adalah styling untuk placeholder
+   (kita akan ganti dengan NoteCard nanti) */
+.note-card-placeholder {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  word-wrap: break-word;
+  /* Pastikan teks panjang tidak merusak layout */
+}
+
+.note-card-placeholder h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.note-card-placeholder p {
+  margin: 0;
+  color: var(--text-medium);
+  white-space: pre-wrap;
+  /* Jaga format newline dari textarea */
+}
+
+/* --- Styling Note Card --- */
+.note-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  word-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  /* Konten di atas, tombol di bawah */
+  justify-content: space-between;
+  /* Dorong tombol ke bawah */
+  height: 100%;
+  /* Pastikan kartu punya tinggi */
+}
+
+.note-card-content {
+  flex-grow: 1;
+  /* Konten mengambil ruang */
+}
+
+.note-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.note-card .note-date {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.note-card .note-text {
+  margin: 0;
+  color: var(--text-medium);
+  white-space: pre-wrap;
+  /* Jaga format newline dari textarea */
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.note-card-actions {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-edit {
+  background-color: #3B82F6;
+  /* Biru */
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #2563EB;
+}
+
+.btn-delete {
+  background-color: #EF4444;
+  /* Merah */
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #DC2626;
+}
+
+/* --- Styling Modal Edit --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--bg-light);
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Kita pakai ulang .note-form, .form-group, .submit-button */
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  /* Tombol di kanan */
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-cancel {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: var(--border-color);
+  color: var(--text-medium);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background-color: #D1D5DB;
+}
+
+/* --- Styling Simple Editor (BARU) --- */
+.simple-editor {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.simple-editor .rsw-toolbar {
+  /* Toolbar di atas */
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-bottom: 1px solid var(--border-color);
+  /* Garis pemisah */
+}
+
+.simple-editor .rsw-editor {
+  /* Area tulis */
+  padding: 12px;
+  min-height: 150px;
+  /* Beri tinggi minimal */
+}
+
+/* --- Styling Search Bar --- */
+.search-bar-container {
+  margin-bottom: 25px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  /* Penting */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+  /* Shadow warna primer */
+}
+
+.search-input::placeholder {
+  color: #9CA3AF;
+  /* Abu-abu terang */
+}
+
+/* --- Styling Color Picker --- */
+.color-picker {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  /* Bulat */
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.active {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--secondary-color);
+  transform: scale(1.1);
+}
+
+/* --- Styling Tag --- */
+.tag-list {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  /* Biar tag bisa ke baris baru */
+  gap: 8px;
+}
+
+.tag-pill {
+  background-color: rgba(0, 0, 0, 0.08);
+  /* Sedikit transparan */
+  color: var(--text-medium);
+  padding: 5px 10px;
+  border-radius: 9999px;
+  /* Pil */
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* --- Styling Tag Pills (Update) --- */
+.tag-pill {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--text-medium);
+  padding: 5px 10px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  /* --- Tambahan untuk Button --- */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tag-pill:hover {
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+}
+
+/* --- Styling Filter Tag Aktif --- */
+.active-tag-filter {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: var(--text-medium);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.active-tag-filter .tag-pill.active {
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.active-tag-filter .tag-pill button {
+  background: none;
+  border: none;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.active-tag-filter .tag-pill button:hover {
+  opacity: 0.7;
+}
